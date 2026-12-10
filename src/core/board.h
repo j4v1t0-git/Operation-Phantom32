@@ -51,7 +51,8 @@ static void board_routes() {
     const char *board = model;
 #if defined(PHANTOM32_BOARD_FLIPPER)
     board = "Flipper Zero Wi-Fi Devboard";
-    i2c_sda = 8; i2c_scl = 9;
+    i2c_sda = 8;
+    i2c_scl = 9;
 #elif defined(ARDUINO_M5STACK_CORE_ESP32)
     board = "M5Stack Basic";
     i2c_sda = 21;

@@ -102,8 +102,12 @@ uint16_t g_seq = 0;
 #include "modules/recon/probe_harvest.h"
 #include "modules/recon/pwnface.h"
 #include "modules/recon/device_tracker.h"
+#ifndef PHANTOM32_NO_BLE
+// BLE-only recon modules (AirTag/tracker detection, BLE skimmer detection).
+// Excluded on chips without Bluetooth (e.g. ESP32-S2).
 #include "modules/recon/tracker_scanner.h"
 #include "modules/recon/skimmer_detector.h"
+#endif
 #include "modules/recon/deauth_detector.h"
 #include "modules/recon/network_topology_live.h"
 

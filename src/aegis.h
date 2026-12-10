@@ -878,7 +878,9 @@ void handleStats() {
        "\",\"foreign\":" + String(alertForeign ? 1 : 0) + ",\"gone\":" + String(alertGone ? 1 : 0) +
        ",\"chan\":" + String(alertChan ? 1 : 0) + ",\"foreignBssid\":\"" + foreignBssid + "\",";
   s += stationStats() + ",";
+#ifndef PHANTOM32_NO_BLE
   s += bleStats() + ",";
+#endif
   s += "\"heap\":" + String(ESP.getFreeHeap()) + ",\"uptime\":" + String(millis() / 1000) + "}";
   server.send(200, "application/json", s);
 }

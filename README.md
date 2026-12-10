@@ -299,6 +299,14 @@ and authentication flow, see [docs/architecture.md](./docs/architecture.md).
 | `doom_tdisplay_s3` | TTGO T-Display-S3 | ESP32-S3 | 16 MB | 8 MB OPI | `BOARD_HAS_PSRAM` | CI-compiled |
 | `doom_m5cores3` | M5Stack CoreS3 | ESP32-S3 | 16 MB | 8 MB OPI | `BOARD_HAS_PSRAM` | CI-compiled |
 | `doom_c3` | ESP32-C3 / Seeed XIAO C3 | ESP32-C3 (RISC-V) | 4 MB | — | `PHANTOM32_LITE` | CI-compiled |
+| `doom_flipper_s2` | Flipper Zero Wi-Fi Devboard | ESP32-S2-WROVER | 4 MB | 2 MB | `PHANTOM32_LITE` · `PHANTOM32_NO_BLE` | Board config added |
+
+> **Flipper Zero Wi-Fi Devboard:** the official board is an ESP32-S2-WROVER module
+> (Wi-Fi only — no Bluetooth). It has no display or buttons of its own, so it is
+> operated entirely through the web dashboard: flash it, connect to the `Phantom32`
+> SoftAP, and browse to `http://192.168.4.1/dashboard`. BLE-only modules are
+> compiled out (`PHANTOM32_NO_BLE`). Flash over the native USB-C port in download
+> mode (hold **BOOT**, tap **RESET**): `pio run -e doom_flipper_s2 --target upload`.
 
 **Minimum requirements:** 4 MB flash · Wi-Fi 802.11 b/g/n · 320 KB DRAM.
 

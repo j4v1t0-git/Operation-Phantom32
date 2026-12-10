@@ -681,6 +681,8 @@ jobs:
           - doom_m5cores3
           # C3 (RISC-V, PHANTOM32_LITE)
           - doom_c3
+          # Flipper Zero Wi-Fi Devboard (ESP32-S2-WROVER, PHANTOM32_LITE + NO_BLE)
+          - doom_flipper_s2
           # S3 DevKitC-1 (unknown PSRAM variant, PHANTOM32_LITE)
           - doom_s3_devkit
 

@@ -49,7 +49,10 @@ static void board_routes() {
 
     // Detect known boards by compile-time board macro
     const char *board = model;
-#ifdef ARDUINO_M5STACK_CORE_ESP32
+#if defined(PHANTOM32_BOARD_FLIPPER)
+    board = "Flipper Zero Wi-Fi Devboard";
+    i2c_sda = 8; i2c_scl = 9;
+#elif defined(ARDUINO_M5STACK_CORE_ESP32)
     board = "M5Stack Basic";
     i2c_sda = 21;
     i2c_scl = 22;
